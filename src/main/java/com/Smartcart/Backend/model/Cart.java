@@ -3,50 +3,95 @@ package com.Smartcart.Backend.model;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name="cart")
 public class Cart {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(
+            strategy=
+                    GenerationType.IDENTITY
+    )
     private Long id;
 
     private String productName;
-    private int quantity;
+
     private double price;
 
-    public Cart() {
+    private int quantity;
+
+    public Cart(){
+
     }
 
-    public Cart(String productName, int quantity, double price) {
-        this.productName = productName;
-        this.quantity = quantity;
-        this.price = price;
+    public Cart(
+            String productName,
+            double price,
+            int quantity){
+
+        this.productName=
+                productName;
+
+        this.price=
+                price;
+
+        this.quantity=
+                quantity;
+
     }
 
-    public Long getId() {
+    public Long getId(){
+
         return id;
+
     }
 
-    public String getProductName() {
+    public void setId(
+            Long id){
+
+        this.id=id;
+
+    }
+
+    public String getProductName(){
+
         return productName;
+
     }
 
-    public int getQuantity() {
-        return quantity;
+    public void setProductName(
+            String productName){
+
+        this.productName=
+                productName;
+
     }
 
-    public double getPrice() {
+    public double getPrice(){
+
         return price;
+
     }
 
-    public void setProductName(String productName) {
-        this.productName = productName;
+    public void setPrice(
+            double price){
+
+        this.price=
+                price;
+
     }
 
-    public void setQuantity(int quantity) {
-        this.quantity = quantity;
+    public int getQuantity(){
+
+        return quantity;
+
     }
 
-    public void setPrice(double price) {
-        this.price = price;
+    public void setQuantity(
+            int quantity){
+
+        this.quantity=
+                quantity;
+
     }
+
 }

@@ -1,46 +1,58 @@
 package com.Smartcart.Backend.service;
-
+import java.util.List;
 import com.Smartcart.Backend.model.User;
 import com.Smartcart.Backend.repository.UserRepository;
+
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
 public class UserService {
 
     @Autowired
-    private UserRepository repository;
+    private UserRepository repo;
 
     @Autowired
-    private BCryptPasswordEncoder passwordEncoder;
+    private PasswordEncoder encoder;
 
-    public User registerUser(User user) {
-
-        if(!PasswordValidator.isStrongPassword(user.getPassword())) {
-
-            throw new RuntimeException(
-                    "Password must contain uppercase, lowercase, number and special character"
-            );
-        }
+    public User registerUser(User user){
 
         user.setPassword(
-                passwordEncoder.encode(user.getPassword())
+                encoder.encode(
+                        user.getPassword()
+                )
         );
 
-        return repository.save(user);
+        return repo.save(user);
+
     }
 
-    public User loginUser(String email, String password) {
+    public User loginUser(
+            String email,
+            String password){
 
-        User user = repository.findByEmail(email);
+        User user =
+                repo.findByEmail(email)
+                        .orElse(null);
 
-        if(user != null &&
-                passwordEncoder.matches(password, user.getPassword())) {
+        if(user == null){
 
-            return user;
+            return null;
+
         }
 
+        if(encoder.matches(
+                password,
+                user.getPassword())){
+
+            return user;
+
+        }
+
+
         return null;
+
     }
+
 }

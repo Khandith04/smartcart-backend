@@ -1,4 +1,4 @@
-package com.Smartcart.Backend.service;
+package security;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;

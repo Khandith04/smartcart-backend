@@ -1,4 +1,4 @@
-package com.Smartcart.Backend.service;
+package util;
 
 public class PasswordValidator {
 
